@@ -26,7 +26,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { execSync } = require("child_process");
+const AdmZip = require("adm-zip");
 const {
   Document,
   Packer,
@@ -507,7 +507,8 @@ function fixDocxXml(docxPath) {
   );
   try {
     fs.mkdirSync(tmpDir, { recursive: true });
-    execSync(`unzip -q -o "${docxPath}" -d "${tmpDir}"`);
+    const sourceZip = new AdmZip(docxPath);
+    sourceZip.extractAllTo(tmpDir, true);
 
     // 1. Fix separator footnotes — remove invalid <w:footnoteRef/>
     const fnPath = path.join(tmpDir, "word", "footnotes.xml");
@@ -565,10 +566,12 @@ function fixDocxXml(docxPath) {
 
     // Repack
     const tmpOutput = `${docxPath}.tmp`;
-    execSync(`cd "${tmpDir}" && zip -q -r "${tmpOutput}" .`);
+    const outputZip = new AdmZip();
+    outputZip.addLocalFolder(tmpDir);
+    outputZip.writeZip(tmpOutput);
     fs.renameSync(tmpOutput, docxPath);
   } finally {
-    execSync(`rm -rf "${tmpDir}"`);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
