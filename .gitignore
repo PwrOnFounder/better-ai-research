@@ -9,6 +9,9 @@ projects/*
 .obsidian/cache/
 .obsidian/plugins/
 
+# Local agent worktrees
+.claude/
+
 # Node
 node_modules/
 
