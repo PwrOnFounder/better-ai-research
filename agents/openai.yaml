@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better AI Research"
+  short_description: "Multi-lens research workflow"
+  default_prompt: "Use $better-ai-research to research a question through the Research Skill Graph."
