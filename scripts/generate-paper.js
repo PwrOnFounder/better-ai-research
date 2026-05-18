@@ -61,6 +61,12 @@ if (!fs.existsSync(absProject)) {
   process.exit(1);
 }
 
+// Gentle reminder — the validator is the recommended gate
+const hasValidator = fs.existsSync(path.join(__dirname, "validate-project.js"));
+if (hasValidator) {
+  console.log("Tip: Run `npm run validate-project -- " + projectPath + "` before generating the paper for best results.\n");
+}
+
 // ---------------------------------------------------------------------------
 // Read project files
 // ---------------------------------------------------------------------------

@@ -77,3 +77,18 @@ If dependencies are missing, run `npm install` from the skill folder before gene
 ## Project Hygiene
 
 Keep project output inside its project folder. Do not overwrite existing knowledge entries; append dated updates instead. Preserve local research history and do not delete or rewrite prior projects unless the user explicitly asks.
+
+## New Tooling (2026-05)
+
+This vault now includes first-class tooling to reduce friction:
+
+- **Bootstrap a new project**: `npm run new-project -- "Your research question"`
+  - Creates properly named folder + skeleton README
+  - Supports `--quick`, `--depth`, `--framework`, automatic `index.md` update, and lens stubs
+- **Validate before publishing**: `npm run validate-project -- projects/YYYY-MM-DD-topic`
+  - Checks required files, citation format (`[Title](url)`), and content quality signals
+- **One-time setup on fresh clones**: `npm run setup`
+- **Archive old projects safely**: `node scripts/archive-project.js projects/xxx`
+  - Generates a durable `project-index.md` so knowledge doesn't become orphaned
+
+Always run the validator before generating the final DOCX paper.

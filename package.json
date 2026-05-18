@@ -4,7 +4,10 @@
   "description": "A local research engine powered by Claude Code CLI and Obsidian. Takes one research question and produces a multi-angle analysis through 6 analytical lenses.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "new-project": "node scripts/new-project.js",
+    "validate-project": "node scripts/validate-project.js",
+    "setup": "node scripts/setup.js"
   },
   "repository": {
     "type": "git",

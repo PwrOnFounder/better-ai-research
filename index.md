@@ -6,10 +6,11 @@ Deep research system that takes ONE question and produces a multi-angle analysis
 
 Instead of 50 open tabs and scattered notes, this system forces structured thinking through 6 research lenses, each one rethinking the question from a fundamentally different angle.
 
-**Research Question**: [PASTE YOUR QUESTION HERE]
+**Research Question**: Does the new Research Skill Graph tooling meaningfully reduce friction and improve provenance?
 **Scope**: [DEFINE BOUNDARIES — what's in, what's out]
 **Time Horizon**: [how far back and forward are we looking?]
-**Output Goal**: [what decision does this research inform?]
+**Output Goal**: Validate end-to-end tooling improvements before wider rollout
+**Active Project**: [[projects/2026-05-18-does-the-new-research-skill-graph-tooling-meaningfully-reduce-friction/README]]
 
 ## Prior Research
 
